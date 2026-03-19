@@ -56,12 +56,12 @@ $(document).ready(function () {
 
 
     // Leaflet Map
-    var map = L.map('map').setView([16.7781, 96.1408], 15);
+    var map = L.map('map').setView([25.0169, 121.4628], 15);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png?{foo}', {
         foo: 'bar', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map)
 
-    var marker = L.marker([16.7781, 96.1408], {
+    var marker = L.marker([25.0169, 121.4628], {
         draggable: true
     }).addTo(map);
 
