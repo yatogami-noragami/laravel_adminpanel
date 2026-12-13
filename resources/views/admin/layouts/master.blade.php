@@ -75,7 +75,7 @@
 
                 <a href="#!" class="btn d-flex align-items-center">
                     <h5>{{ Auth::user()->name }}</h5>
-                    <img src='{{ asset('storage/user image.jpg') }}' alt="" class="img profileImg">
+                    <i class="fa-solid fa-circle-user ms-2" style="font-size: 70px; line-height: 1;" aria-hidden="true"></i>
                 </a>
             </div>
 
