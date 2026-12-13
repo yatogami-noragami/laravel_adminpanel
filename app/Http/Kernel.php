@@ -5,6 +5,7 @@ namespace App\Http;
 use App\Http\Middleware\AuthMiddleware;
 use App\Http\Middleware\UserAuthMiddleware;
 use App\Http\Middleware\AdminAuthMiddleware;
+use App\Http\Middleware\DemoReadOnlyMiddleware;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -39,12 +40,14 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            DemoReadOnlyMiddleware::class,
         ],
 
         'api' => [
             // \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             \Illuminate\Routing\Middleware\ThrottleRequests::class . ':api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            DemoReadOnlyMiddleware::class,
         ],
     ];
 
@@ -69,5 +72,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin_auth' => AdminAuthMiddleware::class,
         'user_auth' => UserAuthMiddleware::class,
+        'demo_readonly' => DemoReadOnlyMiddleware::class,
     ];
 }
